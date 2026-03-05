@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: gcip-api
+    env: python
+    buildCommand: pip install -e backend
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --app-dir backend
+    healthCheckPath: /api/v1/health
+  - type: worker
+    name: gcip-worker
+    env: python
+    buildCommand: pip install -e backend
+    startCommand: python worker/scheduler/run.py
