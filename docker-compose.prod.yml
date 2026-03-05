@@ -1,0 +1,7 @@
+services:
+  backend:
+    image: gcip-backend:latest
+  frontend:
+    image: gcip-frontend:latest
+  worker:
+    image: gcip-worker:latest
